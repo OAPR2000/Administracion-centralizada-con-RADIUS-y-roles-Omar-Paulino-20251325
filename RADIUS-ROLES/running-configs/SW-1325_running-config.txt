@@ -1,0 +1,273 @@
+Building configuration...
+
+Current configuration : 6802 bytes
+!
+! Last configuration change at 17:38:06 AST Wed Dec 2 2026 by nivel15-1325
+!
+version 15.2
+service timestamps debug datetime msec localtime show-timezone
+service timestamps log datetime msec localtime show-timezone
+service password-encryption
+service compress-config
+!
+hostname SW-1325
+!
+boot-start-marker
+boot-end-marker
+!
+!
+logging userinfo
+logging buffered 64000 informational
+enable secret 5 $1$7D1P$xHuoeTbchEOs/t.Cp51eG0
+!
+username admin1325 privilege 15 secret 5 $1$pB13$b48fiY1h64sTSAe/s.p.O.
+aaa new-model
+!
+!
+aaa group server radius GRUPO-NPS
+ server name NPS-1325
+ ip radius source-interface Vlan13
+!
+aaa authentication login default local
+aaa authentication login CONSOLA-AUX group GRUPO-NPS local
+aaa authentication login VTY-SSH group GRUPO-NPS local
+aaa authentication enable default enable
+aaa authorization console
+aaa authorization exec default local
+aaa authorization exec CONSOLA-AUX group GRUPO-NPS local
+aaa authorization exec VTY-SSH group GRUPO-NPS local
+aaa accounting exec default start-stop group GRUPO-NPS
+aaa accounting system default start-stop group GRUPO-NPS
+!
+!
+!
+!
+!
+!
+aaa session-id common
+clock timezone AST -4 0
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+ip domain-name omar1325.local
+ip cef
+login block-for 120 attempts 3 within 60
+login delay 2
+login on-failure log
+login on-success log
+no ipv6 cef
+!
+!
+archive
+ log config
+  logging enable
+  logging size 200
+  notify syslog contenttype plaintext
+  hidekeys
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+no cdp run
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ description ENLACE-R1-1325-Gi0/0
+ switchport access vlan 13
+ switchport mode access
+ switchport nonegotiate
+ negotiation auto
+ spanning-tree portfast edge
+!
+interface GigabitEthernet0/1
+ description SERVIDOR-NPS-OMAR1325
+ switchport access vlan 13
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security mac-address sticky
+ switchport port-security mac-address sticky 000c.2915.9caa
+ switchport port-security
+ negotiation auto
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/2
+ description PC-ADMIN-1325
+ switchport access vlan 13
+ switchport mode access
+ switchport nonegotiate
+ negotiation auto
+ spanning-tree portfast edge
+!
+interface GigabitEthernet0/3
+ description SIN-USO
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/0
+ description SIN-USO
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/1
+ description SIN-USO
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/2
+ description SIN-USO
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface GigabitEthernet1/3
+ description SIN-USO
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+ negotiation auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan13
+ description GESTION-SW-1325
+ ip address 10.13.25.2 255.255.255.0
+!
+ip default-gateway 10.13.25.1
+ip forward-protocol nd
+!
+no ip http server
+no ip http secure-server
+!
+ip ssh time-out 60
+ip ssh logging events
+ip ssh version 2
+ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+!
+ip access-list standard SSH-GESTION
+ permit 10.13.25.0 0.0.0.255
+ deny   any log
+!
+!
+ip radius source-interface Vlan13
+!
+!
+!
+!
+radius-server dead-criteria time 5 tries 2
+radius-server retransmit 1
+radius-server timeout 3
+radius-server deadtime 1
+!
+radius server NPS-1325
+ address ipv4 10.13.25.10 auth-port 1812 acct-port 1813
+ key 7 0234055F02131C621D1D5B4C
+!
+!
+control-plane
+!
+privilege interface level 7 shutdown
+privilege interface level 7 description
+privilege configure level 7 interface
+privilege exec level 7 traceroute
+privilege exec level 15 enable
+privilege exec level 7 configure terminal
+privilege exec level 7 configure
+privilege exec level 7 show ip interface brief
+privilege exec level 7 show ip interface
+privilege exec level 7 show ip
+privilege exec level 7 show vlan brief
+privilege exec level 7 show vlan
+privilege exec level 7 show users
+privilege exec level 7 show logging
+privilege exec level 1 show privilege
+privilege exec level 7 show interfaces
+privilege exec level 1 show
+banner exec ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+banner incoming ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+banner login ^C
+IOSv - Cisco Systems Confidential -
+
+Supplemental End User License Restrictions
+
+This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+^C
+banner motd ^C
+*** ACCESO RESTRINGIDO - SW-1325 - Solo personal autorizado ***
+*** Practica AAA - Omar Paulino 20251325 ***
+^C
+!
+line con 0
+ exec-timeout 5 0
+ authorization exec CONSOLA-AUX
+ logging synchronous
+ login authentication CONSOLA-AUX
+line aux 0
+ exec-timeout 5 0
+ authorization exec CONSOLA-AUX
+ login authentication CONSOLA-AUX
+line vty 0 4
+ access-class SSH-GESTION in
+ exec-timeout 5 0
+ authorization exec VTY-SSH
+ logging synchronous
+ login authentication VTY-SSH
+ transport input ssh
+ transport output none
+line vty 5 15
+ access-class SSH-GESTION in
+ exec-timeout 5 0
+ authorization exec VTY-SSH
+ logging synchronous
+ login authentication VTY-SSH
+ transport input ssh
+ transport output none
+!
+!
+end
