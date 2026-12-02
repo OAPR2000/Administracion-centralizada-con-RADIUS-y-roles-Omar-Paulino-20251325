@@ -3,12 +3,7 @@
 **Omar Paulino - Matrícula 20251325**
 
 ## Video de demostración
-
-[![Video de demostración](RADIUS-ROLES/images/01_topologia_gns3.png)](ENLACE_DEL_VIDEO)
-
-**Enlace al video:** ENLACE_DEL_VIDEO
-
----
+https://youtu.be/T8nXa0f7PJQ?si=qVDlfsDiut1FYvtQ
 
 ## Contenido
 
